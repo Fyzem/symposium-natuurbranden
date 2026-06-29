@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Symposium Natuurbranden 2026</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy:   #1B2A4A;
+    --orange: #E8612A;
+    --preventie: #2563EB;
+    --repressie: #DC2626;
+    --herstel: #16A34A;
+    --light: #F4F6FB;
+    --border: #DDE2ED;
+    --text: #1a1a2e;
+    --muted: #6B7280;
+  }
+
+  body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background: var(--light);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 0 0 40px;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    background: var(--navy);
+    color: #fff;
+    padding: 28px 32px 24px;
+    text-align: center;
+  }
+  .header h1 {
+    font-size: 1.65rem;
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+  }
+  .header h1 span {
+    color: var(--orange);
+  }
+  .header p {
+    font-size: 0.85rem;
+    opacity: 0.7;
+    margin-top: 2px;
+  }
+
+  /* ── CONTENT WRAPPER ── */
+  .content { max-width: 860px; margin: 0 auto; padding: 32px 20px 0; }
+
+  /* ── SECTION LABEL ── */
+  .section-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 14px;
+    margin-top: 32px;
+  }
+
+  /* ── TIMELINE ── */
+  .timeline { position: relative; }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 5px;
+    top: 0; bottom: 0;
+    width: 2px;
+    background: var(--border);
+  }
+
+  .tl-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 6px;
+    position: relative;
+  }
+
+  .tl-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--border);
+    border: 2px solid #fff;
+    flex-shrink: 0;
+    margin-top: 17px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .tl-card {
+    flex: 1;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .tl-card-icon {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+    opacity: 0.55;
+  }
+  .tl-card-body { flex: 1; }
+  .tl-card-title {
+    font-size: 0.92rem;
+    font-weight: 600;
+  }
+
+  /* Clickable keynote cards */
+  .tl-item.clickable .tl-dot { background: var(--orange); }
+  .tl-item.clickable .tl-card {
+    border-color: var(--orange);
+    cursor: pointer;
+    transition: box-shadow 0.15s, transform 0.12s;
+  }
+  .tl-item.clickable .tl-card:hover {
+    box-shadow: 0 4px 16px rgba(232,97,42,0.18);
+    transform: translateY(-1px);
+  }
+  .tl-item.clickable .tl-card-icon { opacity: 1; }
+  .tl-card-badge {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 2px;
+  }
+  .tl-card-sub {
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .tl-card-arrow {
+    color: var(--orange);
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+
+  /* ── BREAKOUT SECTION CARD ── */
+  .breakout-container {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 6px;
+  }
+  .breakout-header {
+    background: var(--navy);
+    color: #fff;
+    padding: 12px 20px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .breakout-header svg { opacity: 0.7; }
+
+  .breakout-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+  }
+
+  .track-col { border-right: 1px solid var(--border); }
+  .track-col:last-child { border-right: none; }
+
+  .track-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px 8px;
+    border-bottom: 2px solid;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .track-header svg { flex-shrink: 0; }
+
+  .track-preventie .track-header { color: var(--preventie); border-color: var(--preventie); }
+  .track-repressie .track-header { color: var(--repressie); border-color: var(--repressie); }
+  .track-herstel  .track-header { color: var(--herstel);   border-color: var(--herstel); }
+
+  .session-card {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    transition: background 0.12s;
+    position: relative;
+  }
+  .session-card:last-child { border-bottom: none; }
+  .session-card:hover { background: #f8f9ff; }
+
+  .track-preventie .session-card:hover { background: #eff4ff; }
+  .track-repressie .session-card:hover { background: #fff0f0; }
+  .track-herstel   .session-card:hover { background: #f0faf3; }
+
+  .session-title {
+    font-size: 0.82rem;
+    font-weight: 600;
+    line-height: 1.35;
+    margin-bottom: 4px;
+  }
+  .session-speaker {
+    font-size: 0.72rem;
+    color: var(--muted);
+  }
+  .session-no-pdf {
+    font-size: 0.68rem;
+    color: #9CA3AF;
+    margin-top: 4px;
+    font-style: italic;
+  }
+
+  /* small colored dot per track */
+  .track-preventie .session-card::before { content:''; position:absolute; left:0; top:50%; transform:translateY(-50%); width:3px; height:60%; background:var(--preventie); border-radius:0 3px 3px 0; }
+  .track-repressie .session-card::before { content:''; position:absolute; left:0; top:50%; transform:translateY(-50%); width:3px; height:60%; background:var(--repressie); border-radius:0 3px 3px 0; }
+  .track-herstel   .session-card::before { content:''; position:absolute; left:0; top:50%; transform:translateY(-50%); width:3px; height:60%; background:var(--herstel);   border-radius:0 3px 3px 0; }
+
+  /* tl-item for breakout row */
+  .tl-item.breakout-row { align-items: stretch; }
+  .tl-item.breakout-row .tl-dot { margin-top: 17px; background: var(--navy); }
+  .tl-item.breakout-row .breakout-outer { flex: 1; }
+
+  /* ── MODAL ── */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(10,15,30,0.55);
+    backdrop-filter: blur(3px);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .modal-overlay.open { display: flex; }
+
+  .modal {
+    background: #fff;
+    border-radius: 16px;
+    max-width: 480px;
+    width: 100%;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.22);
+    overflow: hidden;
+    animation: pop 0.18s cubic-bezier(.34,1.56,.64,1);
+  }
+  @keyframes pop {
+    from { opacity:0; transform:scale(0.92); }
+    to   { opacity:1; transform:scale(1); }
+  }
+
+  .modal-top {
+    padding: 24px 24px 0;
+  }
+  .modal-track-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 99px;
+    margin-bottom: 10px;
+  }
+  .badge-keynote   { background:#FFF3EC; color:var(--orange); }
+  .badge-preventie { background:#EFF4FF; color:var(--preventie); }
+  .badge-repressie { background:#FFF0F0; color:var(--repressie); }
+  .badge-herstel   { background:#F0FAF3; color:var(--herstel); }
+
+  .modal-title {
+    font-size: 1.15rem;
+    font-weight: 800;
+    line-height: 1.3;
+    color: var(--navy);
+  }
+  .modal-speaker {
+    margin-top: 8px;
+    font-size: 0.85rem;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .modal-speaker svg { flex-shrink: 0; }
+
+  .modal-divider {
+    height: 1px;
+    background: var(--border);
+    margin: 20px 24px 0;
+  }
+
+  .modal-actions {
+    padding: 16px 24px 24px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .btn-download {
+    flex: 1;
+    min-width: 160px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: var(--navy);
+    color: #fff;
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 700;
+    padding: 11px 18px;
+    border-radius: 8px;
+    transition: background 0.12s;
+  }
+  .btn-download:hover { background: #243660; }
+
+  .btn-close {
+    padding: 11px 18px;
+    border-radius: 8px;
+    border: 1.5px solid var(--border);
+    background: #fff;
+    color: var(--muted);
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.12s, color 0.12s;
+  }
+  .btn-close:hover { border-color: var(--navy); color: var(--navy); }
+
+  .no-pdf-notice {
+    flex: 1;
+    min-width: 160px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 0.8rem;
+    color: var(--muted);
+    padding: 8px 0;
+  }
+
+  /* ── POSTERBEURS MODAL ── */
+  .pb-modal {
+    background: #fff;
+    border-radius: 16px;
+    max-width: 600px;
+    width: 100%;
+    max-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.22);
+    overflow: hidden;
+    animation: pop 0.18s cubic-bezier(.34,1.56,.64,1);
+  }
+  .pb-modal-head {
+    padding: 22px 24px 16px;
+    border-bottom: 1px solid var(--border);
+    flex-shrink: 0;
+  }
+  .pb-modal-head h2 {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--navy);
+  }
+  .pb-modal-head p {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .pb-list {
+    overflow-y: auto;
+    flex: 1;
+    padding: 8px 0;
+  }
+  .pb-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 20px;
+    border-bottom: 1px solid var(--border);
+  }
+  .pb-row:last-child { border-bottom: none; }
+  .pb-name {
+    flex: 1;
+    font-size: 0.88rem;
+    font-weight: 600;
+  }
+  .pb-tag {
+    font-size: 0.65rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    background: var(--light);
+    border-radius: 99px;
+    padding: 2px 8px;
+  }
+  .pb-tag.pitch { color: var(--orange); background: #FFF3EC; }
+  .pb-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--navy);
+    background: var(--light);
+    border: 1.5px solid var(--border);
+    border-radius: 7px;
+    padding: 6px 12px;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background 0.12s, border-color 0.12s;
+  }
+  .pb-btn:hover { background: #e8ecf5; border-color: var(--navy); }
+  .pb-footer {
+    padding: 12px 20px;
+    border-top: 1px solid var(--border);
+    flex-shrink: 0;
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    .header { padding: 20px 16px; }
+    .header h1 { font-size: 1.25rem; }
+    .content { padding: 20px 12px 0; }
+    .breakout-grid { grid-template-columns: 1fr; }
+    .track-col { border-right: none; border-bottom: 1px solid var(--border); }
+    .track-col:last-child { border-bottom: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <h1>Symposium <span>Natuurbranden</span> 2026</h1>
+  <p>Één dag. Veel perspectieven. Meer veerkracht.</p>
+</header>
+
+<div class="content">
+
+  <p class="section-label">Programma</p>
+
+  <div class="timeline">
+
+    <!-- Keynote 1: Crisis Governance -->
+    <div class="tl-item clickable" onclick="openModal('keynote2')">
+      <div class="tl-dot"></div>
+      <div class="tl-card">
+        <svg class="tl-card-icon" viewBox="0 0 24 24" fill="none" stroke="var(--orange)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+        </svg>
+        <div class="tl-card-body">
+          <div class="tl-card-badge">Plenaire keynote 1</div>
+          <div class="tl-card-title">Crisis Governance</div>
+          <div class="tl-card-sub">Hugo Marynissen</div>
+        </div>
+        <div class="tl-card-arrow">›</div>
+      </div>
+    </div>
+
+    <!-- Keynote 2: BURNT -->
+    <div class="tl-item clickable" onclick="openModal('keynote1')">
+      <div class="tl-dot"></div>
+      <div class="tl-card">
+        <svg class="tl-card-icon" viewBox="0 0 24 24" fill="none" stroke="var(--orange)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+        </svg>
+        <div class="tl-card-body">
+          <div class="tl-card-badge">Plenaire keynote 2</div>
+          <div class="tl-card-title">BURNT</div>
+          <div class="tl-card-sub">Jacob Heydorn Gorski</div>
+        </div>
+        <div class="tl-card-arrow">›</div>
+      </div>
+    </div>
+
+    <!-- Posterbeurs -->
+    <div class="tl-item clickable" onclick="openPosterbeurs()">
+      <div class="tl-dot"></div>
+      <div class="tl-card">
+        <svg class="tl-card-icon" viewBox="0 0 24 24" fill="none" stroke="var(--orange)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="18" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>
+        </svg>
+        <div class="tl-card-body">
+          <div class="tl-card-badge">14 studentenposters</div>
+          <div class="tl-card-title">Posterbeurs</div>
+        </div>
+        <div class="tl-card-arrow">›</div>
+      </div>
+    </div>
+
+    <!-- Break-out sessies -->
+    <div class="tl-item breakout-row">
+      <div class="tl-dot"></div>
+      <div class="breakout-outer" style="flex:1">
+        <div class="breakout-container">
+          <div class="breakout-header">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            Break-out sessies &nbsp;·&nbsp; 9 sessies, elk ± 30 min
+          </div>
+
+          <div class="breakout-grid">
+
+            <!-- PREVENTIE -->
+            <div class="track-col track-preventie">
+              <div class="track-header">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                Preventie
+              </div>
+              <div class="session-card" onclick="openModal('preventie1')">
+                <div class="session-title">Van toeschouwer naar participant</div>
+                <div class="session-speaker">Koen Goffings &amp; Dries Dingenen</div>
+              </div>
+              <div class="session-card" onclick="openModal('preventie2')">
+                <div class="session-title">Risico-inschatting op basis van geodata</div>
+                <div class="session-speaker">Sam Ottoy &amp; Fara Coppens</div>
+              </div>
+              <div class="session-card" onclick="openModal('preventie3')">
+                <div class="session-title">CEMS: on demand mapping voor natuurbrandbeheer</div>
+                <div class="session-speaker">Peter Spruyt</div>
+              </div>
+            </div>
+
+            <!-- REPRESSIE -->
+            <div class="track-col track-repressie">
+              <div class="track-header">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22C6.5 15.5 2 11 2 7.5 2 4.4 4.7 2 8 2c1.5 0 3 .6 4 1.6C13 2.6 14.5 2 16 2c3.3 0 6 2.4 6 5.5 0 3.5-4.5 8-10 14.5z"/></svg>
+                Repressie
+              </div>
+              <div class="session-card" onclick="openModal('repressie1')">
+                <div class="session-title">Natuurbrandbestrijding als re-integratie voor jeugddelinquenten</div>
+                <div class="session-speaker">Liza van Velzen</div>
+              </div>
+              <div class="session-card" onclick="openModal('repressie2')">
+                <div class="session-title">Repressie in de WUI</div>
+                <div class="session-speaker">Jan Van Roey</div>
+              </div>
+              <div class="session-card" onclick="openModal('repressie3')">
+                <div class="session-title">Drones in de strijd tegen natuurbranden</div>
+                <div class="session-speaker">Frank Thoelen</div>
+              </div>
+            </div>
+
+            <!-- HERSTEL & IMPACT -->
+            <div class="track-col track-herstel">
+              <div class="track-header">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0 0 6"/><path d="M12 8v14"/><path d="M6.3 6.3A8 8 0 0 0 4 12c0 2.1.8 4.1 2.3 5.7"/><path d="M17.7 6.3A8 8 0 0 1 20 12c0 2.1-.8 4.1-2.3 5.7"/></svg>
+                Herstel en impact
+              </div>
+              <div class="session-card" onclick="openModal('herstel1')">
+                <div class="session-title">Brandonderzoek als startpunt voor herstel</div>
+                <div class="session-speaker">Sven Van Oppen</div>
+              </div>
+              <div class="session-card" onclick="openModal('herstel2')">
+                <div class="session-title">Van schade naar preventie: evaluatie en landschapsecologisch herstel</div>
+                <div class="session-speaker">Marijke Thoonen</div>
+              </div>
+              <div class="session-card" onclick="openModal('herstel3')">
+                <div class="session-title">Socio-economische impact van natuurbranden</div>
+                <div class="session-no-pdf">Presentatie niet beschikbaar</div>
+              </div>
+            </div>
+
+          </div><!-- /breakout-grid -->
+        </div><!-- /breakout-container -->
+      </div>
+    </div><!-- /breakout-row -->
+
+
+  </div><!-- /timeline -->
+</div><!-- /content -->
+
+<!-- ── MODAL ── -->
+<div class="modal-overlay" id="modalOverlay" onclick="handleOverlayClick(event)">
+  <div class="modal" id="modal">
+    <div class="modal-top">
+      <div class="modal-track-badge" id="modalBadge"></div>
+      <div class="modal-title" id="modalTitle"></div>
+      <div class="modal-speaker" id="modalSpeaker">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span id="modalSpeakerText"></span>
+      </div>
+    </div>
+    <div class="modal-divider"></div>
+    <div class="modal-actions">
+      <a id="modalDownload" class="btn-download" href="#" download target="_blank">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Download presentatie
+      </a>
+      <div id="modalNoPdf" class="no-pdf-notice" style="display:none">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        Presentatie niet beschikbaar
+      </div>
+      <button class="btn-close" onclick="closeModal()">Sluiten</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── POSTERBEURS MODAL ── -->
+<div class="modal-overlay" id="posterOverlay" onclick="handlePosterOverlayClick(event)">
+  <div class="pb-modal">
+    <div class="pb-modal-head">
+      <h2>Posterbeurs</h2>
+      <p>Klik op een poster om te bekijken of te downloaden.</p>
+    </div>
+    <div class="pb-list">
+      <div class="pb-row">
+        <span class="pb-name">Anne-Gaëlle De Groote</span>
+        <a class="pb-btn" href="pdfs/posters/Poster_Anne-GaëlleDeGroote.pdf" download target="_blank">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Bekijk poster
+        </a>
+      </div>
+      <div class="pb-row">
+        <span class="pb-name">Axl Luyssaert</span>
+        <a class="pb-btn" href="pdfs/posters/Poster_AxlLuyssaert.pdf" download target="_blank">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Bekijk poster
+        </a>
+      </div>
+      <div class="pb-row">
+        <span class="pb-name">Bart Nooyens</span>
+        <a class="pb-btn" href="pdfs/posters/Poster_BartNooyens.pdf" download target="_blank">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Bekijk poster
+        </a>
+      </div>
+      <div class="pb-row">
+        <span class="pb-name">Bert Geeraerts</span>
+        <a class="pb-btn" href="pdfs/posters/Poster_BertGeeraerts.pdf" download target="_blank">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Bekijk poster
+        </a>
+      </div>
+      <div class="pb-row">
+        <span class="pb-name">Celeste Carpentier</span>
+        <a class="pb-btn" href="pdfs/posters/Poster_CelesteCarpentier.pdf" download target="_blank">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Bekijk poster
+        </a>
+      </div>
+      <div class="pb-row">
+        <span class="pb-name">Corina Cools</span>
+        <a class="pb-btn" href="pdfs/posters/Poster_CorinaCools.pdf" download target="_blank">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Bekijk poster
+        </a>
+      </div>
+      <div class="pb-row">
+        <span class="pb-name">Koen Vreys</span>
+        <a class="pb-btn" href="pdfs/posters/Poster_KoenVreys.pdf" download target="_blank">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Bekijk poster
+        </a>
+      </div>
+      <div class="pb-row">
+        <span class="pb-name">Liza Van Velzen</span>
+        <a class="pb-btn" href="pdfs/posters/Poster_LizaVanVelzen.pdf" download target="_blank">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Bekijk poster
+        </a>
+      </div>
+      <div class="pb-row">
+        <span class="pb-name">Louis Vreys</span>
+        <a class="pb-btn" href="pdfs/posters/Poster_LouisVreys.pdf" download target="_blank">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Bekijk poster
+        </a>
+      </div>
+      <div class="pb-row">
+        <span class="pb-name">Maya Gijselaar</span>
+        <a class="pb-btn" href="pdfs/posters/Poster_MayaGijselaar.pdf" download target="_blank">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Bekijk poster
+        </a>
+      </div>
+      <div class="pb-row">
+        <span class="pb-name">Nick Hofmans</span>
+        <a class="pb-btn" href="pdfs/posters/Poster_NickHofmans.pdf" download target="_blank">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Bekijk poster
+        </a>
+      </div>
+      <div class="pb-row">
+        <span class="pb-name">Rob Van Meeteren</span>
+        <a class="pb-btn" href="pdfs/posters/Pitch_RobVanMeeteren.pdf" download target="_blank">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Bekijk poster
+        </a>
+      </div>
+      <div class="pb-row">
+        <span class="pb-name">Roel Geens</span>
+        <a class="pb-btn" href="pdfs/posters/Poster_RoelGeens.pdf" download target="_blank">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Bekijk poster
+        </a>
+      </div>
+      <div class="pb-row">
+        <span class="pb-name">Stijn De Blick</span>
+        <a class="pb-btn" href="pdfs/posters/Poster_StijnDeBlick.pdf" download target="_blank">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Bekijk poster
+        </a>
+      </div>
+    </div>
+    <div class="pb-footer">
+      <button class="btn-close" onclick="closePosterbeurs()">Sluiten</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const sessions = {
+  keynote1: {
+    badge: 'Plenaire keynote 1',
+    badgeClass: 'badge-keynote',
+    title: 'BURNT',
+    speaker: 'Jacob Heydorn Gorski',
+    pdf: 'pdfs/BURNT - Jacob Heydorn Gorski.pdf'
+  },
+  keynote2: {
+    badge: 'Plenaire keynote 2',
+    badgeClass: 'badge-keynote',
+    title: 'Crisis Governance',
+    speaker: 'Hugo Marynissen',
+    pdf: 'pdfs/Crisis Governance - Hugo Marynissen.pdf'
+  },
+  preventie1: {
+    badge: 'Preventie',
+    badgeClass: 'badge-preventie',
+    title: 'Van toeschouwer naar participant',
+    speaker: 'Koen Goffings & Dries Dingenen',
+    pdf: 'pdfs/Van toeschouwer naar participant - Koen Goffings & Dries Dingenen.pdf'
+  },
+  preventie2: {
+    badge: 'Preventie',
+    badgeClass: 'badge-preventie',
+    title: 'Risico-inschatting op basis van geodata',
+    speaker: 'Sam Ottoy & Fara Coppens',
+    pdf: 'pdfs/Risico-inschatting op basis van geodata - Sam Ottoy & Fara Coppens.pdf'
+  },
+  preventie3: {
+    badge: 'Preventie',
+    badgeClass: 'badge-preventie',
+    title: 'CEMS: on demand mapping in support of wildfire risk management',
+    speaker: 'Peter Spruyt',
+    pdf: 'pdfs/CEMS - Peter Spruyt.pdf'
+  },
+  repressie1: {
+    badge: 'Repressie',
+    badgeClass: 'badge-repressie',
+    title: 'Natuurbrandbestrijding als re-integratie voor jeugddelinquenten',
+    speaker: 'Liza van Velzen',
+    pdf: 'pdfs/Natuurbrandbestrijding als re-integratie voor jeugddelinquenten - Liza van Velzen.pdf'
+  },
+  repressie2: {
+    badge: 'Repressie',
+    badgeClass: 'badge-repressie',
+    title: 'Repressie in de WUI',
+    speaker: 'Jan Van Roey',
+    pdf: 'pdfs/Repressie in de WUI - Jan Van Roey.pdf'
+  },
+  repressie3: {
+    badge: 'Repressie',
+    badgeClass: 'badge-repressie',
+    title: 'Drones in de strijd tegen natuurbranden',
+    speaker: 'Frank Thoelen',
+    pdf: 'pdfs/Inzet drones - Frank Thoelen.pdf'
+  },
+  herstel1: {
+    badge: 'Herstel en impact',
+    badgeClass: 'badge-herstel',
+    title: 'Brandonderzoek als startpunt voor herstel',
+    speaker: 'Sven Van Oppen',
+    pdf: 'pdfs/Natuurbrandonderzoek als startpunt voor herstel - Sven Van Oppen.pdf'
+  },
+  herstel2: {
+    badge: 'Herstel en impact',
+    badgeClass: 'badge-herstel',
+    title: 'Van schade naar preventie: evaluatie en landschapsecologisch herstel',
+    speaker: 'Marijke Thoonen',
+    pdf: 'pdfs/Van schade naar preventie - Marijke Thoonen.pdf'
+  },
+  herstel3: {
+    badge: 'Herstel en impact',
+    badgeClass: 'badge-herstel',
+    title: 'Socio-economische impact van natuurbranden',
+    speaker: null,
+    pdf: null
+  }
+};
+
+function openModal(id) {
+  const s = sessions[id];
+  if (!s) return;
+
+  const badge = document.getElementById('modalBadge');
+  badge.textContent = s.badge;
+  badge.className = 'modal-track-badge ' + s.badgeClass;
+
+  document.getElementById('modalTitle').textContent = s.title;
+
+  const speakerEl = document.getElementById('modalSpeaker');
+  const speakerText = document.getElementById('modalSpeakerText');
+  if (s.speaker) {
+    speakerText.textContent = s.speaker;
+    speakerEl.style.display = 'flex';
+  } else {
+    speakerEl.style.display = 'none';
+  }
+
+  const dl = document.getElementById('modalDownload');
+  const noPdf = document.getElementById('modalNoPdf');
+  if (s.pdf) {
+    dl.href = s.pdf;
+    dl.style.display = 'inline-flex';
+    noPdf.style.display = 'none';
+  } else {
+    dl.style.display = 'none';
+    noPdf.style.display = 'flex';
+  }
+
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function handleOverlayClick(e) {
+  if (e.target === document.getElementById('modalOverlay')) closeModal();
+}
+
+function openPosterbeurs() {
+  document.getElementById('posterOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closePosterbeurs() {
+  document.getElementById('posterOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function handlePosterOverlayClick(e) {
+  if (e.target === document.getElementById('posterOverlay')) closePosterbeurs();
+}
+
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') { closeModal(); closePosterbeurs(); }
+});
+</script>
+</body>
+</html>
